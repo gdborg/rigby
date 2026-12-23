@@ -3,6 +3,8 @@
 <title>Rigby by DBORG · Your PC, in your pocket</title>
 <meta name="description" content="Rigby puts your PC on your phone: temperatures and FPS while you play, volume and media controls, a YouTube remote, your to-do list and more. Free.">
 <meta name="theme-color" content="#0D1117">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%23F5B400'/%3E%3Cg transform='translate%2854 54%29 scale%280.86%29 translate%28-54 -54%29'%3E%3Cpath d='M45,21 H63 A10,10 0 0 1 73,31 V77 A10,10 0 0 1 63,87 H45 A10,10 0 0 1 35,77 V31 A10,10 0 0 1 45,21 Z' fill='none' stroke='%230F141B' stroke-width='6'/%3E%3Cpath d='M46,41 H62 A3,3 0 0 1 65,44 V53 A3,3 0 0 1 62,56 H46 A3,3 0 0 1 43,53 V44 A3,3 0 0 1 46,41 Z' fill='%230F141B'/%3E%3Cpath d='M50.5,58 H57.5 V63 H50.5 Z' fill='%230F141B'/%3E%3Cpath d='M48,62 H60 A2,2 0 0 1 62,64 A2,2 0 0 1 60,66 H48 A2,2 0 0 1 46,64 A2,2 0 0 1 48,62 Z' fill='%230F141B'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{
@@ -30,7 +32,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .brand small{font-size:11px;letter-spacing:2.6px;color:var(--dim);margin-left:6px;font-weight:600}
 .top nav{margin-left:auto;display:flex;gap:22px;font-size:14px;color:var(--dim)}
 .top nav a{text-decoration:none}.top nav a:hover{color:var(--text)}
-@media (max-width:640px){.top nav{display:none}}
+.top .in{border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;margin-left:6px}
+.top .in:hover{border-color:var(--acc);color:var(--acc)}
+@media (max-width:640px){.top nav{display:none}.top .in{margin-left:auto}}
+
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:34px 0 70px}
@@ -168,6 +173,7 @@ footer a{color:var(--dim)}
     <div class="mark" aria-hidden="true"><svg viewBox="0 0 108 108"><g transform="translate(54 54) scale(1.1) translate(-54 -54)"><path d="M45,21 H63 A10,10 0 0 1 73,31 V77 A10,10 0 0 1 63,87 H45 A10,10 0 0 1 35,77 V31 A10,10 0 0 1 45,21 Z" fill="none" stroke="#0F141B" stroke-width="6"/><path d="M46,41 H62 A3,3 0 0 1 65,44 V53 A3,3 0 0 1 62,56 H46 A3,3 0 0 1 43,53 V44 A3,3 0 0 1 46,41 Z" fill="#0F141B"/><path d="M50.5,58 H57.5 V63 H50.5 Z" fill="#0F141B"/><path d="M48,62 H60 A2,2 0 0 1 62,64 A2,2 0 0 1 60,66 H48 A2,2 0 0 1 46,64 A2,2 0 0 1 48,62 Z" fill="#0F141B"/></g></svg></div>
     <div class="brand">Rigby<small>BY DBORG</small></div>
     <nav><a href="#get">Download</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
+    <a class="in" href="dashboard/">Sign in</a>
   </header>
 
   <main>
@@ -234,7 +240,7 @@ footer a{color:var(--dim)}
       <div class="sec-h"><div><div class="kick">How it works</div><h2>Set up in three steps</h2></div><p>About five minutes, start to finish.</p></div>
       <div class="steps">
         <div class="st"><div class="num">01</div><h3>Install it on your PC</h3><p>Run the installer. At the end, leave <b>Show CPU temperatures and game FPS</b> ticked and say yes when Windows asks.</p></div>
-        <div class="st"><div class="num">02</div><h3>Answer a few questions</h3><p>Make your Rigby account (you need an <b>invite code from DBORG</b>), then pick your tiles, your city and a colour.</p></div>
+        <div class="st"><div class="num">02</div><h3>Make your account</h3><p>Email, password, and right below them the <b>invite code DBORG sent you</b>. Then a few quick questions: your tiles, your city, a colour.</p></div>
         <div class="st"><div class="num">03</div><h3>Get the phone app</h3><p>Scan the QR code on your PC or download it above. Sign in with the <b>same account</b> and your PC shows up by itself.</p></div>
       </div>
     </section>
@@ -255,7 +261,7 @@ footer a{color:var(--dim)}
       <div class="sec-h"><div><div class="kick">Questions</div><h2>Good to know</h2></div></div>
       <div class="faq">
         <details><summary>Is it really free?</summary><p>Yes. No ads, no card, nothing to pay later. DBORG made it for friends.</p></details>
-        <details><summary>Where do I get an invite code?</summary><p>Ask DBORG. You need one to make your Rigby account, once.</p></details>
+        <details><summary>Where do I get an invite code?</summary><p>From DBORG, in the message with the link to this page. Rigby is invite only for now: one code makes one account, and then it's used up.</p></details>
         <details><summary>Does it work away from home?</summary><p>Yes. On the same Wi-Fi your phone talks straight to your PC. Away from home it connects over mobile data, encrypted.</p></details>
         <details><summary>What goes on my PC?</summary><p>The Rigby app, and if you say yes at the end of the install, two free tools it uses: <b>LibreHardwareMonitor</b> for temperatures and <b>PresentMon by Intel</b> for FPS. Windows asks your permission once for those.</p></details>
         <details><summary>What does Rigby keep about me?</summary><p>Your account (email and name) and where to find your PC, so your phone can reach it. Your answers, to-do list and everything else stay on your PC.</p></details>
@@ -266,7 +272,7 @@ footer a{color:var(--dim)}
 
   <footer>
     <div class="row">
-      <div>Rigby by DBORG · made for friends · version 0.1</div>
+      <div>Rigby by DBORG · made for friends · version 0.2</div>
       <div><a href="#get">Download</a></div>
     </div>
     <p style="margin:14px 0 0">Includes <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor">LibreHardwareMonitor</a> (MPL 2.0),
@@ -291,8 +297,10 @@ if (android) {
   document.getElementById("fine").textContent = "No iPhone app yet. The PC part works on Windows 10 and 11.";
 }
 
+const $ = id => document.getElementById(id);
+
 // The phone on the right: numbers move like a real game session.
-const $ = id => document.getElementById(id), r = (a, b) => a + Math.round(Math.random() * (b - a));
+const r = (a, b) => a + Math.round(Math.random() * (b - a));
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
   $("fps").textContent = r(138, 146); $("low").textContent = r(112, 121); $("cpu").textContent = r(61, 65); $("gpu").textContent = r(56, 60);
 }, 1100);

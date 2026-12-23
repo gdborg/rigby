@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://zseaowhovbfjsxdecxrn.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0D1117">
+<title>Rigby by DBORG · Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%23F5B400'/%3E%3Cg transform='translate%2854 54%29 scale%280.86%29 translate%28-54 -54%29'%3E%3Cpath d='M45,21 H63 A10,10 0 0 1 73,31 V77 A10,10 0 0 1 63,87 H45 A10,10 0 0 1 35,77 V31 A10,10 0 0 1 45,21 Z' fill='none' stroke='%230F141B' stroke-width='6'/%3E%3Cpath d='M46,41 H62 A3,3 0 0 1 65,44 V53 A3,3 0 0 1 62,56 H46 A3,3 0 0 1 43,53 V44 A3,3 0 0 1 46,41 Z' fill='%230F141B'/%3E%3Cpath d='M50.5,58 H57.5 V63 H50.5 Z' fill='%230F141B'/%3E%3Cpath d='M48,62 H60 A2,2 0 0 1 62,64 A2,2 0 0 1 60,66 H48 A2,2 0 0 1 46,64 A2,2 0 0 1 48,62 Z' fill='%230F141B'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0D1117; --card: #161B22; --card2: #1F2630; --line: #2A313C; --text: #E6EDF3; --dim: #8B949E;
+    --amber: #F5B400; --teal: #2DD4BF; --sky: #38BDF8; --violet: #A78BFA; --rose: #FB7185; --green: #4ADE80;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { padding: 16px 16px 60px; max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 6px 0 2px; }
+  h2 { font-size: 16px; margin: 26px 0 10px; color: var(--dim); font-weight: 600; letter-spacing: .02em; }
+  .sub { color: var(--dim); font-size: 13px; }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .top .grow { flex: 1; }
+  .card { background: var(--card); border-radius: 18px; padding: 16px; }
+  .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .stat .n { font-size: 26px; font-weight: 700; }
+  .stat .l { color: var(--dim); font-size: 13px; }
+  .people { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .person .name { font-weight: 700; font-size: 16px; }
+  .person .mail { color: var(--dim); font-size: 13px; word-break: break-all; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 99px; background: var(--card2); color: var(--dim); }
+  .chip.paid { background: rgba(245,180,0,.16); color: var(--amber); }
+  .chip.blocked { background: rgba(251,113,133,.16); color: var(--rose); }
+  .chip.exp { background: rgba(167,139,250,.14); color: var(--violet); }
+  .chip.kindle { background: rgba(45,212,191,.14); color: var(--teal); }
+  .dev { display: flex; gap: 8px; align-items: baseline; font-size: 13px; padding: 3px 0; }
+  .dev .k { width: 54px; color: var(--dim); }
+  .dev .v { flex: 1; }
+  .on { color: var(--green); } .off { color: var(--dim); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button, .btn { font: inherit; font-size: 13px; font-weight: 600; border: 0; border-radius: 12px; padding: 9px 14px; cursor: pointer;
+    background: var(--card2); color: var(--text); }
+  button:active { transform: scale(.97); }
+  button.amber { background: var(--amber); color: #1A1300; }
+  button.rose { background: rgba(251,113,133,.16); color: var(--rose); }
+  button.ghost { background: transparent; color: var(--amber); padding: 6px 8px; }
+  button:disabled { opacity: .5; }
+  input { font: inherit; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card2); color: var(--text); }
+  input:focus { outline: 2px solid var(--amber); border-color: transparent; }
+  label { display: block; font-size: 13px; color: var(--dim); margin: 12px 0 6px; }
+  .login { max-width: 380px; margin: 9vh auto 0; }
+  .err { color: var(--rose); font-size: 14px; min-height: 20px; margin-top: 10px; }
+  .inv { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .inv:first-child { border-top: 0; }
+  .inv code { font-size: 15px; font-weight: 700; color: var(--amber); letter-spacing: .04em; }
+  .inv .grow { flex: 1; min-width: 0; }
+  .bars .b { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 6px 0; }
+  .bars .b span:first-child { width: 96px; color: var(--dim); }
+  .bars .track { flex: 1; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .bars .fill { height: 100%; border-radius: 99px; background: var(--violet); }
+  .empty { color: var(--dim); font-size: 14px; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--card2); padding: 10px 16px;
+    border-radius: 99px; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.4); opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .hide { display: none !important; }
+  .mylogin { margin-top: 12px; }
+  .home { display: inline-block; margin-top: 14px; color: var(--dim); font-size: 13.5px; text-decoration: none; }
+  .home:hover { color: var(--text); }
+  .st { font-size: 11.5px; padding: 2px 8px; border-radius: 99px; background: var(--card2); color: var(--dim); }
+  .st.open { color: var(--green); }
+  .inv.done code { opacity: .55; }
+  .newinv { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--card2); }
+  .newinv .v { white-space: pre-wrap; font-size: 14.5px; line-height: 1.5; margin: 8px 0 12px; overflow-wrap: anywhere; }
+  a.wa { text-decoration: none; padding: 9px 14px; border-radius: 12px; font-size: 14px; color: var(--text); border: 1px solid var(--line); }
+  .mylogin .k { color: var(--dim); font-size: 12px; }
+  .mylogin .line { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+  .mylogin .v { flex: 1; font-family: ui-monospace, Consolas, monospace; font-size: 15px; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<div id="login" class="login hide">
+  <div class="card">
+    <h1>Rigby <span style="font-size:13px;letter-spacing:1.5px;color:var(--dim);font-weight:600">by DBORG</span></h1>
+    <div class="sub" id="loginSub">DBORG's dashboard. Friends sign in inside the Rigby app.</div>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <div class="err" id="loginErr"></div>
+    <div class="row">
+      <button class="amber" id="go">Sign in</button>
+    </div>
+  </div>
+  <div class="card mylogin hide" data-mylogin></div>
+  <a class="home" href="../" id="home">&larr; Rigby download page</a>
+</div>
+
+<div id="app" class="hide">
+  <div class="top">
+    <div class="grow">
+      <h1>Dashboard</h1>
+      <div class="sub" id="updated">Loading...</div>
+    </div>
+    <button id="refresh">Refresh</button>
+    <button class="ghost" id="out">Sign out</button>
+  </div>
+  <div class="card mylogin hide" data-mylogin></div>
+
+  <h2>At a glance</h2>
+  <div class="grid" id="stats"></div>
+
+  <div id="kindleBox" class="hide">
+    <h2>Kindle setup requests</h2>
+    <div class="card" id="kindles"></div>
+  </div>
+
+  <h2>What people picked</h2>
+  <div class="card bars" id="exps"></div>
+
+  <h2>People</h2>
+  <div class="people" id="people"></div>
+
+  <h2>Invite someone</h2>
+  <div class="card">
+    <div class="row" style="margin-top:0">
+      <input id="invNote" placeholder="First name, e.g. Rahul" maxlength="80" style="flex:1 1 160px">
+      <input id="invMail" type="email" placeholder="Their email (optional)" autocomplete="off" style="flex:1 1 200px">
+      <button class="amber" id="invMake">Make invite</button>
+    </div>
+    <div class="sub" style="margin-top:8px">One code makes one account. Add their email and the code works for nobody else, even if they pass the message on.</div>
+    <div id="invNew" class="newinv hide"></div>
+    <div id="invites" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const URL_ = "https://zseaowhovbfjsxdecxrn.supabase.co";
+const KEY = "sb_publishable_0yPKn2wk6SpLTg4POecxHg_fVIpz0ml";   // the publishable key: safe in a page; the database's own rules decide what anyone can see
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const EXP = { allround: "All-rounder", productivity: "Productivity", gaming: "Gaming", media: "Media" };
+const stored = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
+let S = stored("kp_sess");   // {access_token, refresh_token, expires_at}
+if (top !== self) document.documentElement.innerHTML = "";   // never inside someone else's page
+
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 2200); }
+function ago(ts) {
+  if (!ts) return "never";
+  const s = (Date.now() - new Date(ts)) / 1000;
+  if (s < 90) return "just now";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400) return Math.round(s / 3600) + " h ago";
+  if (s < 86400 * 30) return Math.round(s / 86400) + " d ago";
+  return new Date(ts).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+function day(ts) { return ts ? new Date(ts).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : ""; }
+function save(s) { S = s; if (s) localStorage.setItem("kp_sess", JSON.stringify(s)); else { localStorage.removeItem("kp_sess"); localStorage.removeItem("kp_cache"); } }
+
+async function auth(path, body) {
+  const r = await fetch(URL_ + "/auth/v1/" + path, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .catch(() => { throw new Error("offline"); });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.access_token) {
+    const e = new Error(j.msg || j.error_description || j.message || "Couldn't sign in");
+    e.ended = [400, 401, 403].includes(r.status) && !!(j.error_code || j.msg);   // the service itself said no
+    throw e;
+  }
+  save({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000 });
+}
+let renewing = null;
+async function fresh() {   // a valid token: renews it a minute before it runs out, once even when two calls ask together
+  if (!S) throw new Error("signed out");
+  if (Date.now() > S.expires_at - 60000) {
+    const other = stored("kp_sess");   // another tab may have renewed it already
+    if (other && other.expires_at > S.expires_at) S = other;
+    if (Date.now() > S.expires_at - 60000) {
+      renewing = renewing || auth("token?grant_type=refresh_token", { refresh_token: S.refresh_token }).finally(() => renewing = null);
+      try { await renewing; }
+      catch (e) {   // only a real "no" signs out; a dropped connection just waits for the next try
+        if (e.ended) { save(null); throw new Error("signed out"); }
+        throw new Error("no internet");
+      }
+    }
+  }
+  return S.access_token;
+}
+async function api(method, path, body, prefer) {
+  const h = { apikey: KEY, Authorization: "Bearer " + await fresh(), "Content-Type": "application/json" };
+  if (prefer) h.Prefer = prefer;
+  const r = await fetch(URL_ + "/rest/v1/" + path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body) });
+  const t = await r.text();
+  const j = t ? JSON.parse(t) : null;
+  if (!r.ok) throw new Error((j && (j.message || j.msg)) || ("error " + r.status));
+  return j;
+}
+const rpc = (name, args) => api("POST", "rpc/" + name, args || {});
+
+// ------------------------------------------------------------------ drawing
+function draw(d) {
+  const people = d.people || [], inv = d.invites || [];
+  const devs = people.flatMap(p => p.devices || []);
+  const week = Date.now() - 7 * 86400000;
+  const activeWeek = people.filter(p => (p.devices || []).some(x => x.last_seen && new Date(x.last_seen) > week)).length;
+  const n = k => devs.filter(x => x.kind === k).length;
+  const asks = people.filter(p => p.kindle_asked_at);
+  $("stats").innerHTML = [
+    [people.length, "people"], [activeWeek, "active this week"], [n("pc"), "PCs"], [n("phone"), "phones"],
+    [n("kindle"), "Kindles"], [people.filter(p => p.plan === "paid").length, "paid"],
+  ].map(([v, l]) => `<div class="card stat"><div class="n">${v}</div><div class="l">${l}</div></div>`).join("");
+
+  $("kindleBox").classList.toggle("hide", !asks.length);
+  $("kindles").innerHTML = asks.map(p => `<div class="inv"><div class="grow"><b>${esc(p.name || p.email)}</b>
+      <div class="sub">asked ${ago(p.kindle_asked_at)}</div></div>
+      <button data-kdone="${p.id}">Done</button></div>`).join("");
+
+  const counts = {};
+  people.forEach(p => counts[p.experience] = (counts[p.experience] || 0) + 1);
+  const most = Math.max(1, ...Object.values(counts));
+  $("exps").innerHTML = Object.keys(counts).length ? Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
+    `<div class="b"><span>${esc(EXP[k] || k)}</span><div class="track"><div class="fill" style="width:${v / most * 100}%"></div></div><span>${v}</span></div>`).join("")
+    : `<div class="empty">Nobody yet.</div>`;
+
+  $("people").innerHTML = people.length ? people.map(p => {
+    const ds = (p.devices || []).map(x => {
+      const live = x.last_seen && Date.now() - new Date(x.last_seen) < 7 * 3600 * 1000;
+      return `<div class="dev"><span class="k">${esc(x.kind)}</span><span class="v">${esc(x.name || "-")}${x.version ? " · v" + esc(x.version) : ""}</span>
+        <span class="${live ? "on" : "off"}">${ago(x.last_seen)}</span></div>`;
+    }).join("") || `<div class="empty">No devices yet</div>`;
+    return `<div class="card person">
+      <div class="name">${esc(p.name || "(no name)")}${p.is_admin ? ' <span class="chip">you</span>' : ""}</div>
+      <div class="mail">${esc(p.email)}</div>
+      <div class="chips">
+        <span class="chip exp">${esc(EXP[p.experience] || p.experience)}</span>
+        <span class="chip ${p.plan === "paid" ? "paid" : ""}">${esc(p.plan)}</span>
+        ${p.status === "blocked" ? '<span class="chip blocked">blocked</span>' : ""}
+        ${p.kindle_asked_at ? '<span class="chip kindle">wants Kindle</span>' : ""}
+        <span class="chip">joined ${day(p.created_at)}</span>
+      </div>
+      ${ds}
+      ${p.is_admin ? "" : `<div class="row">
+        <button data-plan="${p.id}" data-to="${p.plan === "paid" ? "free" : "paid"}">${p.plan === "paid" ? "Make free" : "Make paid"}</button>
+        <button class="${p.status === "blocked" ? "" : "rose"}" data-status="${p.id}" data-to="${p.status === "blocked" ? "active" : "blocked"}"
+          data-who="${esc(p.name || p.email)}">${p.status === "blocked" ? "Unblock" : "Block"}</button></div>`}
+    </div>`;
+  }).join("") : `<div class="card empty">Nobody has joined yet. Make an invite code below and send it to a friend.</div>`;
+
+  const WORD = { open: "not used yet", used: "used", cancelled: "cancelled", expired: "ran out" };
+  $("invites").innerHTML = inv.length ? inv.map(i => `<div class="inv ${i.state === "open" ? "" : "done"}"><code>${esc(i.code)}</code>
+      <div class="grow"><div>${esc(i.note || "")} <span class="st ${esc(i.state)}">${esc(WORD[i.state] || i.state)}</span></div>
+      <div class="sub">made ${day(i.created_at)}${i.used_at ? `, used ${day(i.used_at)} by ${esc(i.used_email || "?")}` : ""}${
+        i.email && !i.used_at ? `<br>only for ${esc(i.email)}` : ""}${i.expires_at && i.state === "open" ? `<br>runs out ${day(i.expires_at)}` : ""}</div></div>
+      ${i.state === "open" ? `<button class="ghost" data-copy="${esc(inviteMsg(i))}">Copy message</button>
+      <button class="ghost" data-cancel="${esc(i.code)}" style="color:var(--rose)">Cancel</button>` : ""}</div>`).join("")
+    : `<div class="empty">No codes yet.</div>`;
+  $("updated").textContent = "Updated " + new Date(d.t).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+}
+
+async function load(quiet) {
+  try {
+    const [people, invites] = await Promise.all([rpc("admin_people"), rpc("admin_invites")]);
+    const d = { people, invites, t: Date.now() };
+    localStorage.setItem("kp_cache", JSON.stringify(d));
+    draw(d);
+  } catch (e) {
+    if (String(e.message).includes("NOT_ADMIN")) { save(null); show("login"); $("loginErr").textContent = "This page is only for DBORG. Use your login in the Rigby app on your phone and PC."; return; }
+    if (String(e.message).includes("signed out")) { show("login"); return; }
+    if (!quiet) toast("Couldn't refresh: " + e.message);
+  }
+}
+
+function show(which) { $("login").classList.toggle("hide", which !== "login"); $("app").classList.toggle("hide", which !== "app"); drawLogin(); }
+
+// ------------------------------------------------------------------ actions
+$("go").onclick = async () => {
+  const email = $("email").value.trim(), pw = $("pw").value;
+  $("loginErr").textContent = "";
+  if (!email || pw.length < 8) { $("loginErr").textContent = "Email, and a password of at least 8 characters."; return; }
+  $("go").disabled = true;
+  try {
+    await auth("token?grant_type=password", { email, password: pw });
+    $("pw").value = "";
+    if (LOCAL) fetch("/admin/login", { method: "POST", headers: { "X-Rigby": "1", "Content-Type": "application/json" },
+                                       body: JSON.stringify({ email, password: pw }) }).then(myLogin).catch(() => {});
+    show("app"); await load();
+  } catch (e) {
+    const m = String(e.message);
+    $("loginErr").textContent = m.includes("Invalid login") ? "Wrong email or password."
+      : m === "offline" ? "Can't reach Rigby. Check the internet and try again." : m;
+  } finally { $("go").disabled = false; }
+};
+$("pw").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
+$("refresh").onclick = () => load();
+$("out").onclick = async () => {
+  const t = S && S.access_token;
+  save(null); show("login");
+  ["stats", "kindles", "exps", "people", "invites", "invNew"].forEach(i => $(i).innerHTML = "");   // nothing left on screen
+  if (t) fetch(URL_ + "/auth/v1/logout?scope=local", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + t } }).catch(() => {});
+};
+
+document.body.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  try {
+    if (b.dataset.plan) { b.disabled = true; await rpc("admin_set", { p_user: b.dataset.plan, p_plan: b.dataset.to }); toast("Plan changed to " + b.dataset.to); await load(); }
+    else if (b.dataset.status) {
+      if (b.dataset.to === "blocked" && !confirm("Block " + b.dataset.who + "? They get signed out and can't sign in until you unblock them.")) return;
+      b.disabled = true; await rpc("admin_set", { p_user: b.dataset.status, p_status: b.dataset.to }); toast(b.dataset.to === "blocked" ? "Blocked" : "Unblocked"); await load();
+    }
+    else if (b.dataset.kdone) { b.disabled = true; await rpc("admin_kindle_done", { p_user: b.dataset.kdone }); await load(); }
+    else if (b.dataset.copy) toast(await copy(b.dataset.copy) ? "Copied" : "Couldn't copy. Select the text and copy it yourself");
+    else if (b.dataset.cancel) {
+      if (!confirm("Cancel code " + b.dataset.cancel + "? Nobody can use it after this. It stays in the list.")) return;
+      b.disabled = true; await rpc("cancel_invite", { p_code: b.dataset.cancel }); toast("Cancelled"); $("invNew").classList.add("hide"); await load();
+    }
+  } catch (err) { toast(err.message); b.disabled = false; }
+});
+const MSG = "Hey {name}! I made an app called Rigby, it puts your PC on your phone. You can see temps and FPS while you game, change the volume, control YouTube and a bunch more.\n\nDownload it here (one part for the PC, one for Android):\nhttps://gdborg.github.io/rigby/\n\nYour invite code:\n{code}\n\nWhen you make your account, put the code in the box right under your email and password.{lock} It only works once and it's just for you, so please don't pass it on.";   // cloud/invite_message.txt: the plain link + the code as text, never the code in the link
+function inviteMsg(i) {
+  const w = (i.note || "").trim().split(/\s+/)[0].replace(/^[,.()]+|[,.()]+$/g, "");
+  return MSG.replace(" {name}", () => w && w[0] !== w[0].toLowerCase() ? " " + w : "").replace("{code}", () => i.code)
+    .replace("{lock}", () => i.email ? ` Sign up with ${i.email}, the code only works with that one.` : "");
+}
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  const e = document.createElement("textarea"); e.value = t; document.body.append(e); e.select();   // plain http on the home network
+  let ok = false; try { ok = document.execCommand("copy"); } catch {}
+  e.remove(); return ok;
+}
+$("invMake").onclick = async () => {
+  $("invMake").disabled = true;
+  try {
+    const r = await rpc("make_invite", { p_note: $("invNote").value.trim(), p_email: $("invMail").value.trim() || null });   // the database makes the code
+    const m = inviteMsg(r);
+    $("invNote").value = $("invMail").value = "";
+    $("invNew").innerHTML = `<b>${esc(r.note ? "Send this to " + r.note : "Send this")}</b><div class="v">${esc(m)}</div><div class="row" style="margin-top:0">
+      <button class="amber" data-copy="${esc(m)}">Copy message</button>
+      <a class="wa" href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>`;
+    $("invNew").classList.remove("hide"); await load();
+  } catch (e) { toast(e.message); }
+  finally { $("invMake").disabled = false; }
+};
+
+// ------------------------------------------------------------------ your login: only when this page is opened on the PC
+// itself (http://localhost:8686/admin). The PC keeps the email + password that last worked here, encrypted.
+const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+if (!location.hostname.endsWith("github.io")) $("home").href = "https://gdborg.github.io/rigby/";
+let ME = null, showPw = false;
+async function myLogin() {
+  if (!LOCAL) return;
+  try { const r = await fetch("/admin/login", { headers: { "X-Rigby": "1" } }); ME = r.ok ? await r.json() : null; }
+  catch { ME = null; }
+  drawLogin();
+}
+function drawLogin() {
+  document.querySelectorAll("[data-mylogin]").forEach(el => {
+    if (!ME || !ME.email) { el.classList.add("hide"); return; }
+    el.classList.remove("hide");
+    el.innerHTML = `<div class="k">Your Rigby login (only shown on this PC)</div>
+      <div class="line"><span class="v">${esc(ME.email)}</span><button class="ghost" data-copy="${esc(ME.email)}">Copy</button></div>
+      <div class="line"><span class="v">${showPw ? esc(ME.password) : "&bull;".repeat(12)}</span>
+        <button class="ghost" data-showpw="1">${showPw ? "Hide" : "Show"}</button><button class="ghost" data-copypw="1">Copy</button></div>
+      ${S ? "" : `<button class="amber" data-fill="1">Sign in with these</button>`}`;
+  });
+}
+document.body.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b || !ME) return;
+  if (b.dataset.showpw) { showPw = !showPw; drawLogin(); }
+  else if (b.dataset.copypw) { toast(await copy(ME.password) ? "Password copied" : "Couldn't copy"); }
+  else if (b.dataset.fill) { $("email").value = ME.email; $("pw").value = ME.password; $("go").click(); }
+});
+myLogin();
+
+// ------------------------------------------------------------------ start: draw the last copy at once, then refresh
+if (S) {
+  show("app");
+  const c = stored("kp_cache");
+  if (c) try { draw(c); } catch {}   // a copy from an older version of this page
+  load(true);
+} else show("login");
+setInterval(() => { if (S && !document.hidden) load(true); }, 60000);
+document.addEventListener("visibilitychange", () => { if (S && !document.hidden) load(true); });
+</script>
+</body>
+</html>
