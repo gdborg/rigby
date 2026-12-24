@@ -694,7 +694,7 @@ function facts(d) {
   if (d.kind === "pc") {
     if (i.win) f.push("Windows " + i.win.split(" ")[0]);
     if (i.setup === false) f.push("setup not finished");
-    if (i.helper) f.push({ on: "temperatures and FPS on", stopped: "temperature helper stopped", "not installed": "no temperature helper" }[i.helper] || "helper: " + i.helper);
+    if (i.helper) f.push({ on: "temperatures and FPS on", old: "an older temperature helper, the new one waits for their yes", stopped: "temperature helper stopped", "not installed": "no temperature helper" }[i.helper] || "helper: " + i.helper);
     if (i.autostart === false) f.push("doesn't start with Windows");
     if (i.autoupdate === false) f.push("updates by hand");
     if (i.update && !["idle", "latest"].includes(i.update)) f.push({ looking: "looking for an update", waiting: "update waits for a quiet moment", downloading: "downloading an update", installing: "installing an update", failed: "the last update failed", hold: "updates on hold" }[i.update] || i.update);
