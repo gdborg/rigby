@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rigby by DBORG · Your PC, in your pocket</title>
-<meta name="description" content="Rigby puts your PC on your phone: temperatures and FPS while you play, volume and media controls, a YouTube remote, your to-do list and more. Free.">
+<meta name="description" content="Rigby puts your PC on your phone: temperatures and FPS while you play, the PC's own screen with real mouse buttons, volume and media controls, a YouTube remote, your to-do list and more. Free.">
 <meta name="theme-color" content="#0D1117">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -157,6 +157,9 @@ footer a{color:var(--dim)}
   <symbol id="chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
   <symbol id="vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol>
+  <symbol id="mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 3v6.5M6.5 10h11"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M4 8.5h15M15 4.5l4 4-4 4M20 15.5H5M9 11.5l-4 4 4 4"/></symbol>
+  <symbol id="bean" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="8.5"/><path d="M8.7 11.2h.01M15.3 11.2h.01M8.8 14.8a4.4 4.4 0 0 0 6.4 0"/></symbol>
   <symbol id="todo" viewBox="0 0 24 24"><path d="M4 6.5l1.6 1.6L8.5 5M4 12.5l1.6 1.6 2.9-3.1M4 18.5l1.6 1.6 2.9-3.1M11.5 7h8.5M11.5 13h8.5M11.5 19h8.5"/></symbol>
   <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="pad" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.8 2a2.4 2.4 0 0 1-4 .6L15 16H9l-1.8 1.6a2.4 2.4 0 0 1-4-.6l-.8-2A5 5 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></symbol>
@@ -181,7 +184,7 @@ footer a{color:var(--dim)}
       <div>
         <div class="kick">Free · Windows + Android</div>
         <h1>Your PC,<br>in your <em>pocket.</em></h1>
-        <p class="lead">Rigby puts your PC on your phone. <b>Temperatures and FPS while you play</b>, volume and media controls, a YouTube remote, your to-do list and calendar. At home on Wi-Fi or out on mobile data.</p>
+        <p class="lead">Rigby puts your PC on your phone. <b>Temperatures and FPS while you play</b>, the PC's own screen with real mouse buttons, volume and media controls, a YouTube remote, your to-do list and calendar. At home on Wi-Fi or out on mobile data.</p>
         <div class="cta">
           <a class="btn" id="cta1" href="#get"><svg class="i"><use href="#down"/></svg><span>Download Rigby</span></a>
           <a class="btn ghost" href="#how">How it works</a>
@@ -220,7 +223,7 @@ footer a{color:var(--dim)}
           <span class="badge">For this device</span>
           <div class="ic"><svg class="i"><use href="#win"/></svg></div>
           <h3>Rigby for Windows</h3>
-          <div class="req">Windows 10 or 11 · 54 MB</div>
+          <div class="req">Windows 10 or 11 · 55 MB</div>
           <a class="btn" href="https://github.com/gdborg/rigby/releases/latest/download/Rigby-Setup.exe"><svg class="i"><use href="#down"/></svg>Download for Windows</a>
           <div class="how">Windows may say <b>"Windows protected your PC"</b>. Click <b>More info</b>, then <b>Run anyway</b>. It says that about any new app without a paid certificate.</div>
         </div>
@@ -249,11 +252,14 @@ footer a{color:var(--dim)}
       <div class="sec-h"><div><div class="kick">What you get</div><h2>Your tiles, your way</h2></div><p>Pick the ones you want during setup. Hide or move them any time.</p></div>
       <div class="feat">
         <div class="ft g"><div class="ic"><svg class="i"><use href="#pad"/></svg></div><div><b>Game mode</b><span>Starts by itself with a game: FPS, temperatures, power plan and do not disturb.</span></div></div>
-        <div class="ft"><div class="ic"><svg class="i"><use href="#chip"/></svg></div><div><b>PC stats</b><span>CPU and GPU heat, fans, memory and your drives at a glance.</span></div></div>
-        <div class="ft"><div class="ic"><svg class="i"><use href="#vol"/></svg></div><div><b>Controls</b><span>Volume, play and pause, and open apps on the PC from your phone.</span></div></div>
-        <div class="ft"><div class="ic"><svg class="i"><use href="#play"/></svg></div><div><b>YouTube remote</b><span>Play, pause and skip YouTube on the PC without getting up.</span></div></div>
+        <div class="ft"><div class="ic"><svg class="i"><use href="#mouse"/></svg></div><div><b>The PC's screen</b><span>Live on your phone, and you can use it: left and right buttons, a wheel, a keyboard. On mobile data too.</span></div></div>
+        <div class="ft"><div class="ic"><svg class="i"><use href="#chip"/></svg></div><div><b>PC stats</b><span>Heat, load, fans and drives with graphs, live or over the last day. Your phone tells you when something runs too hot.</span></div></div>
+        <div class="ft"><div class="ic"><svg class="i"><use href="#vol"/></svg></div><div><b>Controls</b><span>Volume for every program, speakers and earbuds, brightness, a sleep timer, open windows, your games and apps.</span></div></div>
+        <div class="ft"><div class="ic"><svg class="i"><use href="#play"/></svg></div><div><b>YouTube remote</b><span>Search, play, pause and skip YouTube on the PC without getting up.</span></div></div>
+        <div class="ft"><div class="ic"><svg class="i"><use href="#swap"/></svg></div><div><b>Send</b><span>Text, links, photos and files, from your phone to your PC and back.</span></div></div>
         <div class="ft"><div class="ic"><svg class="i"><use href="#todo"/></svg></div><div><b>To-do, calendar, focus</b><span>Your list, what's coming up, and a focus timer that keeps count.</span></div></div>
         <div class="ft"><div class="ic"><svg class="i"><use href="#bolt"/></svg></div><div><b>Electricity</b><span>What your PC costs to run. Take a photo of your bill and Rigby works it out.</span></div></div>
+        <div class="ft"><div class="ic"><svg class="i"><use href="#bean"/></svg></div><div><b>Bean</b><span>A little pet that keeps an eye on your PC. Ask it what's slowing things down, or to remind you of something.</span></div></div>
       </div>
     </section>
 
@@ -263,6 +269,7 @@ footer a{color:var(--dim)}
         <details><summary>Is it really free?</summary><p>Yes. No ads, no card, nothing to pay later. DBORG made it for friends.</p></details>
         <details><summary>Where do I get an invite code?</summary><p>From DBORG, in the message with the link to this page. Rigby is invite only for now: one code makes one account, and then it's used up.</p></details>
         <details><summary>Does it work away from home?</summary><p>Yes. On the same Wi-Fi your phone talks straight to your PC, away from home it connects over mobile data. Both ways are encrypted, so a hostel's or an office's Wi-Fi is fine too.</p></details>
+        <details><summary>Can somebody else use my PC with it?</summary><p>No. Only a phone that's signed in to your account reaches your PC. The screen and the mouse stay off until you switch them on at your PC, in the setup or in the Rigby window. There's a second switch for using them away from home, and it only works for a phone that has been on your own Wi-Fi with Rigby once.</p></details>
         <details><summary>What goes on my PC?</summary><p>The Rigby app, and if you say yes at the end of the install, two free tools it uses: <b>LibreHardwareMonitor</b> for temperatures and <b>PresentMon by Intel</b> for FPS. Windows asks your permission once for those.</p></details>
         <details><summary>What does Rigby keep about me?</summary><p>Your email and name, your devices (their name, their Rigby, Windows or Android version, when they were last on), on which days you used it (for 90 days), and where to find your PC, so your phone can reach it. If something in Rigby breaks, it notes which part of the program it was. DBORG sees that much. Your screen, files, games, to-do list, answers and electricity bill stay with you.</p></details>
         <details><summary>How do I remove it?</summary><p>On the PC: <b>Settings, Apps, Rigby by DBORG, Uninstall</b>. It takes the helper tools with it. On the phone: hold the app icon and uninstall.</p></details>
@@ -272,7 +279,7 @@ footer a{color:var(--dim)}
 
   <footer>
     <div class="row">
-      <div>Rigby by DBORG · made for friends · version 0.4</div>
+      <div>Rigby by DBORG · made for friends · version 0.5</div>
       <div><a href="#get">Download</a></div>
     </div>
     <p style="margin:14px 0 0">Includes <a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor">LibreHardwareMonitor</a> (MPL 2.0),
@@ -292,7 +299,7 @@ if (android) {
 } else if (win) {
   pc.classList.add("mine");
   cta.href = pc.querySelector("a.btn").href; cta.querySelector("span").textContent = "Download for Windows";
-  document.getElementById("fine").textContent = "Windows 10 or 11 · 54 MB · then get the phone app.";
+  document.getElementById("fine").textContent = "Windows 10 or 11 · 55 MB · then get the phone app.";
 } else if (ios) {
   document.getElementById("fine").textContent = "No iPhone app yet. The PC part works on Windows 10 and 11.";
 }

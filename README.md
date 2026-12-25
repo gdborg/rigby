@@ -1,6 +1,6 @@
 # Rigby by DBORG
 
-Your PC on your phone: temperatures and FPS while you play, controls, a YouTube remote, to-do and more.
+Your PC on your phone: temperatures and FPS while you play, the PC's own screen with real mouse buttons, controls, a YouTube remote, to-do and more.
 
 Download page: https://gdborg.github.io/rigby/
 
